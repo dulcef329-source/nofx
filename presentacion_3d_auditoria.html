@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación 3D - Auditoría PROAGUA 2024</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .carousel-3d {
+            width: 800px;
+            height: 600px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s ease;
+        }
+
+        .slide {
+            position: absolute;
+            width: 700px;
+            height: 500px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+            overflow-y: auto;
+        }
+
+        .slide h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .slide h2 {
+            color: #764ba2;
+            font-size: 1.8em;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+
+        .slide h3 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        .slide p, .slide li {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .slide ul {
+            margin-left: 20px;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .metric {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            margin: 5px;
+            font-weight: bold;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .btn {
+            background: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            background: #667eea;
+            color: white;
+        }
+
+        .progress {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 10px 30px;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .warning {
+            background: #ff6b6b;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .success {
+            background: #51cf66;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9em;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+        }
+
+        .chart-bar {
+            height: 30px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 5px;
+            margin: 5px 0;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress">
+        <span id="slideCounter">Diapositiva 1 de 10</span>
+    </div>
+
+    <div class="container">
+        <div class="carousel-3d" id="carousel">
+            <!-- Slide 1: Portada -->
+            <div class="slide" data-slide="0">
+                <h1>🌊 Auditoría PROAGUA 2024</h1>
+                <h2>Programa de Agua Potable, Drenaje y Tratamiento</h2>
+                <div class="highlight">
+                    <h3>Gobierno del Estado de México</h3>
+                    <p><strong>Auditoría De Cumplimiento:</strong> 2024-A-15000-19-0856-2025</p>
+                    <p><strong>Modalidad:</strong> Presencial</p>
+                    <p><strong>Núm. de Auditoría:</strong> 856</p>
+                </div>
+                <div style="margin-top: 30px;">
+                    <div class="metric">28 Entidades Federativas</div>
+                    <div class="metric">Ejercicio Fiscal 2024</div>
+                    <div class="metric">Fiscalización Superior</div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Alcance y Recursos -->
+            <div class="slide" data-slide="1">
+                <h1>📊 Alcance de la Auditoría</h1>
+                <div class="highlight">
+                    <h2>Recursos Auditados</h2>
+                    <div class="chart-bar" style="width: 100%;">
+                        Universo: $197,904.0 miles de pesos
+                    </div>
+                    <div class="chart-bar" style="width: 100%;">
+                        Muestra: $197,904.0 miles de pesos
+                    </div>
+                    <div class="chart-bar" style="width: 100%; background: #51cf66;">
+                        Representatividad: 100%
+                    </div>
+                </div>
+                <h3>Presupuesto Total PROAGUA 2024</h3>
+                <p><strong>$2,606,615.1 miles de pesos</strong> asignados a nivel nacional</p>
+                <p>Se revisaron los recursos transferidos al Gobierno del Estado de México para comprobar el cumplimiento normativo.</p>
+            </div>
+
+            <!-- Slide 3: Objetivo -->
+            <div class="slide" data-slide="2">
+                <h1>🎯 Objetivo de la Auditoría</h1>
+                <p style="font-size: 1.2em; margin: 20px 0;">
+                    Fiscalizar que la gestión de los recursos federales transferidos al Gobierno
+                    de la Entidad Federativa en virtud de los convenios y anexos técnicos de
+                    ejecución celebrados en 2024, se realizó de conformidad con lo establecido
+                    en los distintos instrumentos y disposiciones jurídicas aplicables.
+                </p>
+                <h2>Criterios de Selección</h2>
+                <ul>
+                    <li>✓ Importancia financiera</li>
+                    <li>✓ Cobertura geográfica</li>
+                    <li>✓ Importe pagado al tercer trimestre 2024</li>
+                    <li>✓ Estrategia de fiscalización a 28 entidades</li>
+                </ul>
+            </div>
+
+            <!-- Slide 4: Transferencia de Recursos -->
+            <div class="slide" data-slide="3">
+                <h1>💰 Transferencia y Disposición</h1>
+                <h2>Recursos Disponibles al 31/07/2025</h2>
+                <table>
+                    <tr>
+                        <th>Concepto</th>
+                        <th>Monto (miles $)</th>
+                    </tr>
+                    <tr>
+                        <td>Recursos PROAGUA 2024</td>
+                        <td>$197,904.0</td>
+                    </tr>
+                    <tr>
+                        <td>Rendimientos financieros</td>
+                        <td>$13,145.9</td>
+                    </tr>
+                    <tr>
+                        <td>Depósitos sin identificar</td>
+                        <td>$8.5</td>
+                    </tr>
+                    <tr style="background: #e3f2fd; font-weight: bold;">
+                        <td>TOTAL DISPONIBLE</td>
+                        <td>$211,058.4</td>
+                    </tr>
+                </table>
+                <div class="success">
+                    <strong>53 proyectos financiados</strong><br>
+                    Importe pagado: $134,099.3 miles de pesos (63.6% del disponible)
+                </div>
+            </div>
+
+            <!-- Slide 5: Destino de Recursos -->
+            <div class="slide" data-slide="4">
+                <h1>🏗️ Destino de los Recursos</h1>
+                <h2>Componentes Financiados</h2>
+                <div class="chart-bar" style="width: 95%;">
+                    Agua Potable - 50 proyectos ($130,193.1 miles)
+                </div>
+                <div class="chart-bar" style="width: 15%;">
+                    Alcantarillado - 3 proyectos ($3,511.9 miles)
+                </div>
+                <div class="chart-bar" style="width: 8%;">
+                    Desinfección - 1 proyecto ($4,500.0 miles)
+                </div>
+                <h3 style="margin-top: 20px;">Otros Conceptos</h3>
+                <ul>
+                    <li>Supervisión Técnica: $2,609.7 miles</li>
+                    <li>Atención Social: $323.6 miles</li>
+                    <li>Fortalecimiento de Capacidades: $972.9 miles</li>
+                </ul>
+                <div class="highlight">
+                    <strong>Cobertura de Agua Potable:</strong> 97.1%
+                </div>
+            </div>
+
+            <!-- Slide 6: Proyectos Revisados -->
+            <div class="slide" data-slide="5">
+                <h1>📋 Proyectos Seleccionados</h1>
+                <h2>25 proyectos para revisión detallada</h2>
+                <div class="highlight">
+                    <p><strong>Importe contratado:</strong> $327,497.2 miles de pesos</p>
+                    <p><strong>Importe pagado al 31/03/2025:</strong> $86,500.9 miles</p>
+                    <p><strong>Importe pagado al 31/07/2025:</strong> $105,595.6 miles</p>
+                </div>
+                <h3>Tipos de Proyectos</h3>
+                <ul>
+                    <li>🔧 Rehabilitación de sistemas de agua potable</li>
+                    <li>⚡ Equipamiento electromecánico de pozos</li>
+                    <li>🌊 Perforación y desarrollo de pozos profundos</li>
+                    <li>🔄 Ampliación de redes de distribución</li>
+                    <li>📊 Supervisión técnica y estudios</li>
+                </ul>
+            </div>
+
+            <!-- Slide 7: Hallazgos Principales -->
+            <div class="slide" data-slide="6">
+                <h1>⚠️ Hallazgos Principales</h1>
+                <h2>Observaciones Determinadas</h2>
+                <div class="warning">
+                    <strong>Recursos Remanentes sin Reintegrar</strong><br>
+                    $23,676.4 miles de pesos pendientes de reintegro a TESOFE
+                </div>
+                <div class="warning">
+                    <strong>Anticipo no Amortizado</strong><br>
+                    $2,662.5 miles de pesos en contrato CAEM-DGIG-PROAGUA-062-24-AD
+                </div>
+                <div class="warning">
+                    <strong>Falta de Acreditación de Propiedad</strong><br>
+                    $1,467.7 miles de pesos en tanque elevado sin acreditar propiedad del predio
+                </div>
+                <h3>Total Observado Inicial</h3>
+                <p style="font-size: 1.3em; color: #ff6b6b;"><strong>$28,540.9 miles de pesos</strong></p>
+            </div>
+
+            <!-- Slide 8: Recuperaciones -->
+            <div class="slide" data-slide="7">
+                <h1>✅ Recuperaciones Operadas</h1>
+                <div class="success">
+                    <h2>Con motivo de la intervención de la ASF</h2>
+                    <p style="font-size: 1.5em;"><strong>$10,593.1 miles de pesos recuperados</strong></p>
+                </div>
+                <h3>Desglose de Recuperaciones:</h3>
+                <ul>
+                    <li>💰 Reintegro de recursos remanentes: $10,510.9 miles</li>
+                    <li>⚖️ Penas convencionales aplicadas: $82.2 miles</li>
+                </ul>
+                <div class="warning" style="margin-top: 20px;">
+                    <strong>Monto Pendiente de Aclarar</strong><br>
+                    $17,947.8 miles de pesos
+                </div>
+                <p style="margin-top: 15px;"><strong>4 Pliegos de Observaciones promovidos</strong></p>
+            </div>
+
+            <!-- Slide 9: Cumplimiento Normativo -->
+            <div class="slide" data-slide="8">
+                <h1>📜 Cumplimiento Normativo</h1>
+                <h2>30 Resultados Determinados</h2>
+                <div class="chart-bar" style="width: 43%; background: #51cf66;">
+                    13 sin irregularidades
+                </div>
+                <div class="chart-bar" style="width: 43%; background: #82c91e;">
+                    13 solventados antes del informe
+                </div>
+                <div class="chart-bar" style="width: 13%; background: #ff6b6b;">
+                    4 con observaciones pendientes
+                </div>
+                <h3>Áreas con Incumplimientos</h3>
+                <ul>
+                    <li>❌ Cuentas bancarias no exclusivas</li>
+                    <li>❌ Transferencias fuera de plazo</li>
+                    <li>❌ Falta de documentación soporte</li>
+                    <li>❌ Opiniones fiscales no vigentes</li>
+                    <li>❌ Obras sin cierre administrativo</li>
+                </ul>
+            </div>
+
+            <!-- Slide 10: Conclusiones -->
+            <div class="slide" data-slide="9">
+                <h1>🎯 Conclusiones y Dictamen</h1>
+                <div class="highlight">
+                    <h2>Gestión Transparente y Razonable</h2>
+                    <p>
+                        El Gobierno del Estado de México realizó una gestión transparente
+                        y razonable de los recursos del PROAGUA, excepto por las áreas
+                        de oportunidad señaladas.
+                    </p>
+                </div>
+                <h3>Áreas de Mejora</h3>
+                <ul>
+                    <li>🔍 Control interno en administración de recursos</li>
+                    <li>📋 Documentación de procesos de adquisición</li>
+                    <li>⏱️ Cumplimiento de plazos normativos</li>
+                    <li>💼 Cierre administrativo de proyectos</li>
+                    <li>📊 Transparencia en reportes</li>
+                </ul>
+                <div class="success" style="margin-top: 20px;">
+                    <strong>Impacto en Buen Gobierno</strong><br>
+                    Planificación estratégica, Controles internos y Rendición de cuentas
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn" onclick="previousSlide()">◀ Anterior</button>
+        <button class="btn" onclick="nextSlide()">Siguiente ▶</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 10;
+        const carousel = document.getElementById('carousel');
+        const slides = document.querySelectorAll('.slide');
+
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                const offset = index - currentSlide;
+                const rotateY = offset * 40;
+                const translateZ = Math.abs(offset) * -300 - 100;
+                const translateX = offset * 100;
+                const opacity = offset === 0 ? 1 : 0.3;
+                const scale = offset === 0 ? 1 : 0.8;
+
+                slide.style.transform = `
+                    translateX(${translateX}px)
+                    translateZ(${translateZ}px)
+                    rotateY(${rotateY}deg)
+                    scale(${scale})
+                `;
+                slide.style.opacity = opacity;
+                slide.style.zIndex = offset === 0 ? 100 : 10 - Math.abs(offset);
+            });
+
+            document.getElementById('slideCounter').textContent =
+                `Diapositiva ${currentSlide + 1} de ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlides();
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlides();
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+
+        // Touch/swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        carousel.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        carousel.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) nextSlide();
+            if (touchEndX > touchStartX + 50) previousSlide();
+        }
+
+        // Initialize
+        updateSlides();
+
+        // Auto-rotation animation for first slide
+        let autoRotate = setInterval(() => {
+            if (currentSlide === 0) {
+                carousel.style.transform = `rotateY(${Date.now() / 50 % 360}deg)`;
+            }
+        }, 50);
+    </script>
+</body>
+</html>
